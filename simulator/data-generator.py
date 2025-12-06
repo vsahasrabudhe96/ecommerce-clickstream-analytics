@@ -4,13 +4,16 @@ import uuid
 import time
 from datetime import datetime
 from kafka import KafkaProducer
+from dotenv import load_dotenv
+load_dotenv()
+import os
 
 # ---------------------------------------------
 # Event Hubs Kafka Configuration 🛠️
 # ---------------------------------------------
-EVENTHUBS_NAMESPACE = "ecommerce-analytics-namespace.servicebus.windows.net"  # Example: myhubnamespace.servicebus.windows.net
-EVENT_HUB_NAME = "ecommerce-eh"
-CONNECTION_STRING = "Endpoint=sb://ecommerce-analytics-namespace.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=RKBX402JTcb/NBNp4MHNrLBzE5482MPLO+AEhHBOCJs="
+EVENTHUBS_NAMESPACE = os.getenv("EVENTHUBS_NAMESPACE")
+EVENT_HUB_NAME = os.getenv("EVENT_HUB_NAME")
+CONNECTION_STRING = os.getenv("CONNECTION_STRING")
 
 # Initialize Kafka Producer for Event Hubs
 producer = KafkaProducer(
